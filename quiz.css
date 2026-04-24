@@ -1,0 +1,161 @@
+body {
+  font-family: Arial, sans-serif;
+  background-image:url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSBY70Tbvm7asm06CGKtM8TZtBop4aD12jxkQ&s) ;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.container {
+    position: relative;
+  background: transparent;
+  padding: 30px 40px;
+  border-radius: 6px ;
+  width: 500px;
+  box-shadow: 0 10px 25px rgba(255, 0, 85, 0.2);
+  text-align: center;
+ border: solid 2px #c40094;
+  display: flex;
+  flex-direction: column;  
+}
+
+/* .heading{
+  margin-bottom: 20px;
+  font-size: 40px;
+  color: #ffffff;
+  background-color: rgba(88, 2, 110, 0.582);
+  border-radius: 10px;
+}
+.heading :hover{
+  color: #4facfe7c;
+  cursor: pointer;
+
+} */
+/* 
+.btn{
+  background: #5e0118bd;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.btn:hover {
+  background: #ff0055;
+} */
+/* input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 2px solid #5e0202;
+  outline: none;
+  transition: 0.3s;
+}
+
+input:focus {
+  border-color: #010366;
+    border: 2px solid #08025e;
+
+  box-shadow: 0 0 5px #4facfe;
+} */
+
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #960642;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #f73d7b;
+}
+/* p {
+  text-align: left;
+  font-weight: bold;
+} */
+
+input[type="radio"] {
+  width: auto;
+  margin-right: 5px;
+}
+
+
+label {
+    text-align: left;
+    color: #fff;
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: 3px solid  rgba(255,255,255,0.2);
+    font-size: 17px;
+     border-radius: 3px; 
+     margin: 10px 0px; 
+    cursor: pointer;
+    font-weight: 20px; 
+     display: block; 
+     transition: .3s;
+}
+label:hover{
+    background: rgba(255,255,255,0.2);
+    background-color:  rgb(149, 2, 218); 
+
+}
+
+
+.result {
+  text-align: center;
+  font-size: 25px;
+}
+
+.card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    text-align:center;
+    width:300px;
+    animation: pop 0.5s ease;
+}
+ 
+h2{
+    color:#333;
+    margin-bottom:15px;
+}
+
+p{
+    font-size:18px;
+    margin:10px 0;
+} 
+
+.score{
+    font-size:22px;
+    font-weight:bold;
+    color:#6901019f;
+}
+
+.percentage{
+    font-size:20px;
+    color:#532727bd;
+}
+.quizQuestion {
+    color: #fcf8f8;  
+    font-size: 35px;
+    text-align: center;
+    background: linear-gradient(45deg, transparent, #c40094, transparent);
+    border-radius: 6px;
+}

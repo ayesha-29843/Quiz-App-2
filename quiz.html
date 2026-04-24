@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+    <div class="container">
+        <div id="quizContainer" class="quizc"></div>
+        </div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+<script>
+
+    
+let user = JSON.parse(localStorage.getItem("currentUser"));
+
+if (!user) {
+    alert("❌ login your account plz!");
+    window.location.href = "index.html"; 
+}
+var quizQuestion = [
+    {
+        question: "Which mountain is the highest peak in Pakistan?",
+        options: [" Nanga Parbat", " K2", " Rakaposhi", " Tirich Mir"],
+        answer: 1,
+    },
+    {
+        question: "Which city is known as the 'City of Lights' in Pakistan?",
+        options: ["Karachi", "Lahore", "Islamabad", "Peshawar"],
+        answer: 0,
+    },
+    {
+        question: "Which river is the longest in Pakistan?",
+        options: ["Indus", "Jhelum", "Chenab", "Sutlej"],
+        answer: 0,
+    },
+    {
+        question: "Which is the national sport of Pakistan?",
+        options: ["Cricket", "Hockey", "Football", "Squash"],
+        answer: 1,
+    },
+    {
+        question: "Which is the largest desert in Pakistan?",
+        options: ["Thar Desert", "Cholistan Desert", "Kharan Desert", "Rann of Kutch"],
+        answer: 0,
+    },
+    {
+        question: "Which is the national animal of Pakistan?",
+        options: ["Markhor", "Snow Leopard", "Chinkara", "Indus Dolphin"],
+        answer: 0,
+    },
+    {
+        question: "Which is the national flower of Pakistan?",
+        options: ["Rose", "Jasmine", "Sunflower", "Lily"],
+        answer: 1,
+    },
+    {
+        question: "Which is the national bird of Pakistan?",
+        options: ["Chukar Partridge", "Peacock", "Sparrow", "Eagle"],
+        answer: 0,
+    },
+    {
+        question: "Which is the national fruit of Pakistan?",
+        options: ["Mango", "Apple", "Banana", "Orange"],
+        answer: 0,
+    },
+    {
+        question: "Which is the national tree of Pakistan?",
+        options: ["Deodar", "Pine", "Banyan", "Neem"],
+        answer: 0,
+    }
+];
+var index = 0;
+var score = 0;
+
+
+var quizContainer = document.getElementById("quizContainer");
+// if (index > 0) {
+//     let selected = false;
+//     var option = document.getElementsByName("option");
+
+//     for (var i = 0; i < option.length; i++) {
+//         if (option[i].checked) {
+//             selected = true;
+
+//             if (Number(option[i].value) === quizQuestion[index - 1].answer) {
+//                 score++;
+//             }
+//         }
+//     }
+
+//     if (!selected) {
+//         alert("⚠️ Please select an option!");
+//         return;
+//     }
+// }
+if (quizContainer) {
+
+    function render() {
+
+var option = document.getElementsByName("option");       
+ for (var i = 0; i < option.length; i++) {
+            if (option[i].checked) {
+                if (Number(option[i].value) === quizQuestion[index - 1].answer) {
+                    score++;
+                }
+            }
+        }
+        if (!quizQuestion[index]) {
+
+var percentage = Math.round((score / quizQuestion.length) * 100);            
+
+            var resultWindow = window.open("", "_blank", "width=1000,height=800 margin-left=100" );
+
+            resultWindow.document.write(`
+           
+    <h2>🎉 Congrats  !</h2>
+    <p class="score">Score: ${score} / ${quizQuestion.length}</p>
+    <p class="You faced challenges and stayed focused to achieve this milestone ${percentage}%</p>
+</div>
+
+        `);
+
+            setTimeout(() => {
+                resultWindow.close();
+                window.close();
+            }, 5000);
+
+            return;
+        }
+
+        var q = quizQuestion[index];
+
+        var html = `<h2 class="quizQuestion">${q.question}</h2>`;
+
+        q.options.forEach((opt, i) => {
+            html += `
+            <label>
+            <input type="radio" name="option" value="${i}">
+            ${opt}
+            </label><br>
+        `;
+        });
+
+        html += `<br>
+    <button onclick="render()" id="nextbtn">Next</button>`;
+
+        quizContainer.innerHTML = html;
+
+        index++;
+
+        if (index === quizQuestion.length) {
+            setTimeout(() => {
+                document.getElementById("nextbtn").innerText = "Submit";
+            }, 0);
+        }
+    }
+
+    render();
+
+}
+</script>
+</body>
+</html>
